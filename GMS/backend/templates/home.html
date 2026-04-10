@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="p-5 mb-4 bg-white rounded-3 text-center shadow-sm border glassmorphism-card">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Welcome to Campus Help Center</h1>
+            <p class="col-md-8 fs-4 mx-auto">Your AI-powered smart grievance monitoring and resolution system.</p>
+            {% if not current_user.is_authenticated %}
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-6">
+                        <div class="card glassmorphism-card p-3 shadow-sm">
+                            <h5 class="card-title">Student Actions</h5>
+                            <a class="btn btn-primary btn-lg mb-2" href="{{ url_for('auth.register') }}" role="button">Register Now</a>
+                            <a class="btn btn-outline-primary btn-lg" href="{{ url_for('auth.login', admin='false') }}" role="button">Student Login</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <a class="btn btn-warning btn-lg w-100 shadow-sm" href="{{ url_for('auth.login', admin='true') }}" role="button">
+                            <i class="fas fa-user-shield me-2"></i>Admin Login
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <p class="col-md-8 fs-4 mx-auto">Hello, {{ current_user.username }}!</p>
+                {% if current_user.is_admin %}
+                    <a class="btn btn-info btn-lg" href="{{ url_for('main.admin_dashboard') }}" role="button">Admin Dashboard</a>
+                {% else %}
+                    <a class="btn btn-success btn-lg" href="{{ url_for('main.new_grievance') }}" role="button">Submit Grievance</a>       
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Grievance Table Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            {% if current_user.is_authenticated and grievances %}
+                <h2 class="mb-4 text-center">Your Submitted Grievances</h2>
+                <div class="table-responsive glassmorphism-card p-4 bg-white shadow-sm border rounded-3">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Token ID</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Submitted On</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for grievance in grievances %}
+                                <tr>
+                                    <td><strong>{{ grievance.token_id }}</strong></td>
+                                    <td>{{ grievance.title }}</td>
+                                    <td><span class="badge bg-{{ {'Pending':'warning', 'In Progress':'info', 'Resolved':'success'}[grievance.status] | default('secondary') }}">{{ grievance.status }}</span></td>
+                                    <td>{{ grievance.category }}</td>
+                                    <td>{{ grievance.timestamp | datetimeformat('short') }}</td>
+                                    <td><a href="{{ url_for('main.grievance_detail', token_id=grievance.token_id) }}" class="btn btn-sm btn-primary">View</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% elif current_user.is_authenticated and not grievances %}
+                <div class="alert alert-info text-center glassmorphism-card p-4 shadow-sm" role="alert">
+                    You haven't submitted any grievances yet. <a href="{{ url_for('main.new_grievance') }}" class="fw-bold text-decoration-none">Submit your first one!</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row mt-5 pt-5 text-center">
+        <div class="col-12">
+            <h2 class="mb-4">Our Efficient Process</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card glassmorphism-card h-100 p-3 bg-white shadow-sm border">
+                <div class="card-body">
+                    <div class="h1 text-primary mb-3"><i class="fas fa-pen-fancy"></i></div>
+                    <h5 class="card-title">1. Submit</h5>
+                    <p class="card-text text-muted">Fill out a simple form with your concerns. Our AI immediately categorizes and prioritizes it.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card glassmorphism-card h-100 p-3 bg-white shadow-sm border">
+                <div class="card-body">
+                    <div class="h1 text-info mb-3"><i class="fas fa-robot"></i></div>
+                    <h5 class="card-title">2. AI Analysis</h5>
+                    <p class="card-text text-muted">The chatbot and NLP engine analyze sentiment and route the issue to the right department admin.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card glassmorphism-card h-100 p-3 bg-white shadow-sm border">
+                <div class="card-body">
+                    <div class="h1 text-success mb-3"><i class="fas fa-check-circle"></i></div>
+                    <h5 class="card-title">3. Resolution</h5>
+                    <p class="card-text text-muted">Administrators take action and update the status, notifying you in real-time through the portal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

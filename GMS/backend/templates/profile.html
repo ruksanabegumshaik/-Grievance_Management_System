@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="p-5 mb-4 bg-light rounded-3 text-center glassmorphism-card">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">User Profile</h1>
+            {% if current_user.is_authenticated %}
+                <p class="col-md-8 fs-4 mx-auto">Welcome, {{ current_user.username }}!</p>
+                <p class="col-md-8 fs-4 mx-auto">Email: {{ current_user.email }}</p>
+                {% if current_user.is_admin %}
+                    <p class="col-md-8 fs-4 mx-auto text-success">You are an Admin for department: {{ current_user.department or "Not Specified" }}</p>
+                {% else %} {# This else matches the is_admin if #}
+                    <p class="col-md-8 fs-4 mx-auto text-info">You are a Student.</p>
+                    <a class="btn btn-success btn-lg" href="{{ url_for('main.new_grievance') }}" role="button">Submit a New Grievance</a>
+                {% endif %} {# End of is_admin if #}
+            {% else %} {# This else matches the is_authenticated if #}
+                <p class="col-md-8 fs-4 mx-auto">Please log in to view your profile.</p>
+            {% endif %} {# End of is_authenticated if #}
+        </div>
+    </div>
+
+    {# Grievance list section should be conditional on current_user.is_authenticated and not current_user.is_admin #}
+    {% if current_user.is_authenticated and not current_user.is_admin %}
+        <div class="row mt-4">
+            <div class="col-12">
+                {% if grievances %}
+                    <h2 class="mb-3 text-center">Your Submitted Grievances</h2>
+                    <div class="table-responsive glassmorphism-card p-3">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Token ID</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Sentiment</th>
+                                    <th scope="col">Submitted On</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for grievance in grievances %}
+                                    <tr>
+                                        <td>{{ grievance.token_id }}</td>
+                                        <td>{{ grievance.title }}</td>
+                                        <td><span class="badge bg-{{ {'Pending':'warning', 'In Progress':'info', 'Resolved':'success'}[grievance.status] | default('secondary') }}">{{ grievance.status }}</span></td>
+                                        <td>{{ grievance.category }}</td>
+                                        <td>{{ grievance.sentiment }}</td>
+                                        <td>{{ grievance.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        <td><a href="{{ url_for('main.grievance_detail', token_id=grievance.token_id) }}" class="btn btn-sm btn-outline-primary">View Details</a></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info text-center glassmorphism-card p-4" role="alert">
+                        You haven't submitted any grievances yet. <a href="{{ url_for('main.new_grievance') }}">Submit your first one!</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %} {# End of grievance list section conditional #}
+
+{% endblock content %}

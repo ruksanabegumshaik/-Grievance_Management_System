@@ -1,0 +1,335 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8fafc;
+    background-size: 400% 400%;
+    /* animation: gradient 15s ease infinite; */
+    color: #1e293b;
+    overflow-x: hidden; /* Prevent horizontal scroll due to floating emojis */
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.glassmorphism-card {
+    background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b; backdrop-filter: blur(15px);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glassmorphism-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-control {
+    background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #1e293b;
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+/* Custom animations and floating campus illustrations will go here */
+.content-fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.card-title {
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+/* Floating Emojis */
+.floating-emoji {
+    position: absolute;
+    font-size: 4rem; /* Larger */
+    opacity: 0.4; /* Slightly more prominent */
+    pointer-events: none;
+    animation: float 10s ease-in-out infinite; /* Default duration increased */
+    z-index: -1;
+}
+
+@keyframes float {
+    0% { transform: translate(0px, 0px); }
+    25% { transform: translate(10px, -25px); } /* Added horizontal movement */
+    50% { transform: translate(-5px, -50px); }
+    75% { transform: translate(15px, -25px); }
+    100% { transform: translate(0px, 0px); }
+}
+
+/* Specific positions and animations for each emoji */
+.emoji-1 { top: 10%; left: 5%; animation-delay: 0s; animation-duration: 9s; }
+.emoji-2 { top: 20%; right: 10%; animation-delay: 1.5s; animation-duration: 11s; }
+.emoji-3 { top: 40%; left: 15%; animation-delay: 2.5s; animation-duration: 8s; }
+.emoji-4 { top: 60%; right: 5%; animation-delay: 3.5s; animation-duration: 12s; }
+.emoji-5 { top: 70%; left: 25%; animation-delay: 0.8s; animation-duration: 7s; }
+.emoji-6 { top: 30%; left: 70%; animation-delay: 4.2s; animation-duration: 10s; }
+
+/* Flash Message Animations */
+.alert {
+    animation: slideInFromTop 0.5s ease-out forwards;
+    margin-top: 15px;
+    border-radius: .5rem;
+    position: relative; /* For z-index if needed */
+    z-index: 10; /* Ensure it's above other content */
+}
+
+@keyframes slideInFromTop {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Button Hover Animations */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Chatbot Widget Styles */
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.chatbot-toggle-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.chatbot-toggle-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.chatbot-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 450px; /* Increased from 350px */
+    height: 550px; /* Increased from 450px */
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(10px) scale(0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.chatbot-window.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.chatbot-header {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 18px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-chatbot {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.close-chatbot:hover {
+    opacity: 1;
+}
+
+.chatbot-messages {
+    flex-grow: 1;
+    padding: 18px;
+    overflow-y: auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-message {
+    margin-bottom: 12px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 85%;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.bot-message {
+    background-color: #f0f0f0;
+    color: #1e293b;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.error-message {
+    background-color: #dc3545;
+    color: white;
+}
+
+.chatbot-input {
+    display: flex;
+    padding: 12px 15px;
+    background-color: #fff;
+    align-items: flex-end; /* Align button to bottom of textarea */
+}
+
+.chatbot-input textarea {
+    flex-grow: 1;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin-right: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    max-height: 100px;
+    font-family: inherit;
+    line-height: 1.4;
+    overflow-y: hidden;
+}
+
+.chatbot-input textarea:focus {
+    border-color: #007bff;
+}
+
+.chatbot-send-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* Footer Styles */
+.footer {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.social-links a {
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    transform: scale(1.2);
+}
+
+/* Accordion Customization */
+.accordion-button {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    color: #333 !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: none !important;
+}
+
+.accordion-item {
+    background: transparent !important;
+}
+
+/* Ensure footer stays at the bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.footer {
+    flex-shrink: 0;
+}

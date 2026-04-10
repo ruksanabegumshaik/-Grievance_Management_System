@@ -1,0 +1,9 @@
+flask
+flask-login
+flask-sqlalchemy
+flask-wtf
+wtforms
+pytz
+werkzeug
+email-validator
+textblob
